@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Daily Shopping</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: url('https://images.unsplash.com/photo-1582056612274-9e9b3f26a9d3?auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      padding: 80px 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      background: rgba(0, 0, 0, 0.7);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 0 30px rgba(255, 165, 0, 0.4);
+      border: 2px solid orange;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: orange;
+      text-shadow: 0 0 5px #ffaa00aa;
+    }
+
+    #date {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 18px;
+      font-weight: 500;
+      color: #ffcc99;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 30px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid orange;
+    }
+
+    th, td {
+      border: 1px solid orange;
+      padding: 12px;
+      text-align: center;
+      color: #ffcc99;
+    }
+
+    th {
+      background: rgba(255, 140, 0, 0.3);
+      font-weight: 600;
+      color: #fff;
+    }
+
+    td input {
+      width: 100%;
+      padding: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid orange;
+      border-radius: 6px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(90deg, orange, #ff6600);
+      color: #000;
+      font-weight: 600;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      font-size: 16px;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #ffa500aa;
+    }
+
+    #output {
+      background: rgba(255, 255, 255, 0.08);
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 12px;
+      max-height: 300px;
+      overflow-y: auto;
+      font-size: 14px;
+      white-space: pre-wrap;
+      color: #ffc;
+      border: 1px solid orange;
+    }
+
+    @media (max-width: 600px) {
+      th, td {
+        font-size: 12px;
+        padding: 6px;
+      }
+
+      td input {
+        font-size: 12px;
+        padding: 4px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .btn {
+        font-size: 14px;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>My Daily Shopping</h1>
+    <div id="date"></div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Product Name</th>
+          <th>Unit</th>
+          <th>Price / Unit</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Rice</td>
+          <td><input type="number" id="unit1" /></td>
+          <td><input type="number" id="price1" /></td>
+          <td><input type="number" id="total1" readonly /></td>
+        </tr>
+        <tr>
+          <td>Oil</td>
+          <td><input type="number" id="unit2" /></td>
+          <td><input type="number" id="price2" /></td>
+          <td><input type="number" id="total2" readonly /></td>
+        </tr>
+        <tr>
+          <td>Etc</td>
+          <td><input type="number" id="unit3" /></td>
+          <td><input type="number" id="price3" /></td>
+          <td><input type="number" id="total3" readonly /></td>
+        </tr>
+        <tr>
+          <td><strong>Total</strong></td>
+          <td colspan="2"></td>
+          <td><input type="number" id="grandTotal" readonly /></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <button class="btn" onclick="saveShopping()">Save & Show All Shopping Data</button>
+
+    <div id="output"></div>
+  </div>
+
+  <script>
+    const dateDiv = document.getElementById("date");
+    const today = new Date().toLocaleDateString();
+    dateDiv.textContent = "Date: " + today;
+
+    const units = ["unit1", "unit2", "unit3"];
+    const prices = ["price1", "price2", "price3"];
+    const totals = ["total1", "total2", "total3"];
+
+    units.forEach((_, i) => {
+      document.getElementById(units[i]).addEventListener("input", calculate);
+      document.getElementById(prices[i]).addEventListener("input", calculate);
+    });
+
+    function calculate() {
+      let grand = 0;
+      for (let i = 0; i < 3; i++) {
+        const unit = parseFloat(document.getElementById(units[i]).value) || 0;
+        const price = parseFloat(document.getElementById(prices[i]).value) || 0;
+        const total = unit * price;
+        document.getElementById(totals[i]).value = total.toFixed(2);
+        grand += total;
+      }
+      document.getElementById("grandTotal").value = grand.toFixed(2);
+    }
+
+    function saveShopping() {
+      calculate(); // ensure totals are updated
+      const data = {
+        date: today,
+        Rice: {
+          unit: document.getElementById("unit1").value,
+          price: document.getElementById("price1").value,
+          total: document.getElementById("total1").value,
+        },
+        Oil: {
+          unit: document.getElementById("unit2").value,
+          price: document.getElementById("price2").value,
+          total: document.getElementById("total2").value,
+        },
+        Etc: {
+          unit: document.getElementById("unit3").value,
+          price: document.getElementById("price3").value,
+          total: document.getElementById("total3").value,
+        },
+        GrandTotal: document.getElementById("grandTotal").value
+      };
+
+      let saved = JSON.parse(localStorage.getItem("shoppingData")) || [];
+      saved.push(data);
+      localStorage.setItem("shoppingData", JSON.stringify(saved));
+      showData(saved);
+    }
+
+    function showData(data) {
+      let output = "";
+      data.forEach((entry, index) => {
+        output += `🛍️ Entry ${index + 1} - ${entry.date}\n`;
+        output += `Rice - Unit: ${entry.Rice.unit}, Price: ${entry.Rice.price}, Total: ${entry.Rice.total}\n`;
+        output += `Oil  - Unit: ${entry.Oil.unit}, Price: ${entry.Oil.price}, Total: ${entry.Oil.total}\n`;
+        output += `Etc  - Unit: ${entry.Etc.unit}, Price: ${entry.Etc.price}, Total: ${entry.Etc.total}\n`;
+        output += `Total: ₹${entry.GrandTotal}\n------------------------------\n`;
+      });
+      document.getElementById("output").innerText = output;
+    }
+
+    window.onload = () => {
+      const data = JSON.parse(localStorage.getItem("shoppingData")) || [];
+      if (data.length > 0) showData(data);
+    };
+  </script>
+</body>
+</html>
